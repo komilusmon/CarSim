@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Drive a Car — CarSim</title>
   <meta name="description" content="O'zbekistondan ilhomlangan ochiq 3D shaharda taksi, yuk va poyga. Drive a Car — oflayn Android o'yini.">
+  <meta name="theme-color" content="#f3f1ec">
   <meta property="og:title" content="Drive a Car">
   <meta property="og:description" content="Drive an Uzbek-style city: taxi rides, cargo jobs and timed races, offline.">
-  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image" content="https://carsim-phi.vercel.app/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -16,8 +17,10 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/story.css">
+  <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,127 +36,226 @@
   }
   </script>
 </head>
-<body>
-  <a class="skip" href="#main" data-i18n="skip">Asosiy qismga o'tish</a>
+<body class="home">
+  <a class="skip" href="#garage" data-i18n="skip">Asosiy qismga o'tish</a>
   <header class="top">
-    <div class="wrap top-inner">
+    <div class="top-inner">
       <a class="brand" href="index.html">
         <img src="assets/icon.jpg" alt="">
         <span>Drive a Car</span>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="menu">Menyu</button>
       <nav class="nav" id="site-nav">
-        <a href="#game" data-i18n="navPlay">O'yin</a>
-        <a href="#modes" data-i18n="navModes">Rejimlar</a>
-        <a href="#city" data-i18n="navCity">Shahar</a>
+        <a href="#modes" data-jump="modes" data-i18n="navModes">Rejimlar</a>
+        <a href="#drive" data-jump="drive" data-i18n="navDrive">Haydash</a>
+        <a href="#city" data-jump="city" data-i18n="navCity">Shahar</a>
+        <a href="#garage" data-i18n="navGarage">Garaj</a>
         <a href="support.html" data-i18n="navSupport">Yordam</a>
         <a href="privacy.html" data-i18n="navPrivacy">Maxfiylik</a>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
+        <a class="nav-play" href="https://play.google.com/store/apps/details?id=com.anfka.carsim">Google Play</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="wrap hero" id="game">
-      <div>
-        <div class="kicker" data-i18n="kicker">Google Play · Android</div>
-        <h1 data-i18n="title">Drive a Car</h1>
-        <p class="lead" data-i18n="lead">O'zbekistondan ilhomlangan ochiq 3D shaharda rulga o'tiring. Oddiy sedandan boshlang, ish oling, pul ishlang va garajingizni to'ldiring.</p>
-        <div class="hero-actions">
-          <a class="btn btn-play" data-play href="https://play.google.com/store/apps/details?id=com.anfka.carsim">
-            <svg class="play-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17l14.5-8.5L4 3.5z"/></svg>
-            <span data-i18n="play">Google Play'dan yuklab olish</span>
-          </a>
-          <a class="btn btn-ghost" href="#modes" data-i18n="more">O'yin haqida</a>
+    <div class="story" id="story">
+      <div class="stage" id="stage">
+
+        <!-- Side view: garage exit and horizontal drive -->
+        <section class="scene side" id="side">
+          <div class="skyline" id="skyline" aria-hidden="true"></div>
+          <div class="giant" id="giant" aria-hidden="true" data-i18n="giant">O'YIN REJIMLARI</div>
+
+          <div class="intro" id="intro">
+            <p class="kicker" data-i18n="kicker">Google Play · Android · Oflayn</p>
+            <h1 class="display"><span class="muted-line">Drive</span><span>a Car</span></h1>
+            <p class="lead" data-i18n="lead">O'zbekistondan ilhomlangan ochiq 3D shaharda rulga o'tiring. Oddiy sedandan boshlang, ish oling, pul ishlang va garajingizni to'ldiring.</p>
+            <div class="actions">
+              <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.anfka.carsim">
+                <svg class="play-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5L5 3.5z"/></svg>
+                <span data-i18n="play">Google Play'dan yuklab olish</span>
+              </a>
+              <a class="btn btn-ghost" href="#modes" data-jump="modes" data-i18n="more">Yo'lga chiqish</a>
+            </div>
+          </div>
+
+          <div class="load-note" id="loadNote">
+            <p class="kicker" data-i18n="loadKicker">Birinchi buyurtma</p>
+            <p class="display" data-i18n="loadTitle">Yukni orting</p>
+          </div>
+
+          <div class="rig" id="rig" aria-hidden="true">
+            <div class="garage-box" id="garageBox">
+              <div class="garage-roof"><span data-i18n="garageSign">GARAJ</span></div>
+              <div class="garage-body"></div>
+            </div>
+            <div class="garage-front" id="garageFront"><div class="shutter" id="shutter"></div></div>
+            <div class="hoist" id="hoist">
+              <div class="hoist-cable" id="cable"></div>
+              <div class="crate" id="crate"><i></i></div>
+            </div>
+            <div class="side-car" id="sideCar" data-car="side"></div>
+          </div>
+
+          <div class="ground" id="ground">
+            <div class="road-edge" id="roadEdge" aria-hidden="true"></div>
+            <div class="intro-stats" id="introStats">
+              <div><b>18</b><span data-i18n="statCars">mashina</span></div>
+              <div><b>4</b><span data-i18n="statModes">o'yin rejimi</span></div>
+              <div><b data-i18n="statOffline">Oflayn</b><span data-i18n="statOfflineHint">internetsiz o'ynaladi</span></div>
+              <div><b data-i18n="statLang">O'zbekcha</b><span data-i18n="statLangHint">o'yin tili</span></div>
+            </div>
+
+            <div class="modes-view" id="modes">
+              <div class="modes-track" id="modesTrack">
+                <div class="mode-head">
+                  <h2 class="display"><span data-i18n="modesTitle1">Har bir yo'l</span><span class="muted-line" data-i18n="modesTitle2">yangi imkoniyat.</span></h2>
+                  <p data-i18n="modesLead">Erkin haydash, taksi, yuk tashish va poyga — hammasi bitta shaharda. Ish bajaring, o'yin pulini ishlang va garajingizni kengaytiring.</p>
+                </div>
+                <article class="mode">
+                  <span class="pix" data-icon="wheel"></span>
+                  <small>01</small>
+                  <h3 data-i18n="mode1">Erkin haydash</h3>
+                  <p data-i18n="mode1d">Shaharni o'z sur'atingizda aylanib chiqing.</p>
+                </article>
+                <article class="mode">
+                  <span class="pix" data-icon="taxi"></span>
+                  <small>02</small>
+                  <h3 data-i18n="mode2">Taksi</h3>
+                  <p data-i18n="mode2d">Yo'lovchini oling va manzilga o'z vaqtida yetkazing.</p>
+                </article>
+                <article class="mode">
+                  <span class="pix" data-icon="box"></span>
+                  <small>03</small>
+                  <h3 data-i18n="mode3">Yuk tashish</h3>
+                  <p data-i18n="mode3d">Yukni orting va shikastlamasdan yetkazing.</p>
+                </article>
+                <article class="mode">
+                  <span class="pix" data-icon="flag"></span>
+                  <small>04</small>
+                  <h3 data-i18n="mode4">Poyga</h3>
+                  <p data-i18n="mode4d">Vaqt tugashidan oldin barcha nazorat nuqtalaridan o'ting.</p>
+                </article>
+              </div>
+              <div class="pill" data-i18n="navModes">Rejimlar</div>
+            </div>
+          </div>
+          <div class="scroll-hint" id="hint" aria-hidden="true"><span data-i18n="scroll">Pastga suring</span><i></i></div>
+        </section>
+
+        <!-- Top-down road -->
+        <section class="scene topview" id="drive">
+          <svg class="road-svg" id="roadSvg" aria-hidden="true"></svg>
+          <div class="top-car" id="topCar" data-car="top" aria-hidden="true"></div>
+          <div class="mile-head" id="mileHead">
+            <h2 class="display sweep"><span class="muted-line" data-i18n="driveTitle1">Haqiqiy haydash</span><span data-i18n="driveTitle2">har bir burilishda</span></h2>
+            <p class="sweep" data-i18n="driveLead">Uzatmani o'zingiz tanlang, yoqilg'ini kuzating va yo'l qoidalariga amal qiling.</p>
+          </div>
+          <div class="miles" id="miles">
+            <article class="mile">
+              <span class="pix" data-icon="gear"></span>
+              <h3 data-i18n="drive1">Uzatmalar qutisi</h3>
+              <p data-i18n="drive1d">Avtomat yoki mexanik uzatmani tanlang.</p>
+            </article>
+            <article class="mile">
+              <span class="pix" data-icon="fuel"></span>
+              <h3 data-i18n="drive2">Yoqilg'i va ta'mir</h3>
+              <p data-i18n="drive2d">Yoqilg'i sarflanadi, mashina shikastlanadi va uni ta'mirlash kerak.</p>
+            </article>
+            <article class="mile">
+              <span class="pix" data-icon="light"></span>
+              <h3 data-i18n="drive3">Yo'l qoidalari</h3>
+              <p data-i18n="drive3d">Svetoforlar, tezlik kameralari va jarimalar.</p>
+            </article>
+            <article class="mile">
+              <span class="pix" data-icon="cam"></span>
+              <h3 data-i18n="drive4">Kamera ko'rinishlari</h3>
+              <p data-i18n="drive4d">Bir necha kamera, jumladan kabina ichidan ko'rinish.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- City -->
+        <section class="scene city" id="city">
+          <div class="city-world" id="cityWorld" aria-hidden="true">
+            <svg id="citySvg" viewBox="0 0 1600 1600" preserveAspectRatio="xMidYMid slice"></svg>
+            <div class="night" id="night"></div>
+            <svg class="lights" id="lightsSvg" viewBox="0 0 1600 1600" preserveAspectRatio="xMidYMid slice"></svg>
+          </div>
+          <div class="city-car" id="cityCar" data-car="top" aria-hidden="true"></div>
+          <div class="city-shade" id="cityShade" aria-hidden="true"></div>
+          <div class="city-copy" id="cityCopy">
+            <h2 class="display city-title" id="cityTitle"><span data-i18n="cityTitle1">Kunu tun</span><span data-i18n="cityTitle2">yashaydigan shahar</span></h2>
+            <p class="city-lead" id="cityLead" data-i18n="cityLead">Ko'chalarda transport va piyodalar. Kun tunga almashadi.</p>
+            <div class="places" id="places">
+              <article class="place p1"><span class="pix" data-icon="bazaar"></span><h3 data-i18n="place1">Bozor</h3></article>
+              <article class="place p2"><span class="pix" data-icon="tree"></span><h3 data-i18n="place2">Bog'</h3></article>
+              <article class="place p3"><span class="pix" data-icon="train"></span><h3 data-i18n="place3">Temir yo'l vokzali</h3></article>
+              <article class="place p4"><span class="pix" data-icon="stadium"></span><h3 data-i18n="place4">Stadion</h3></article>
+            </div>
+          </div>
+        </section>
+
+        <div class="clouds" id="clouds" aria-hidden="true"></div>
+
+        <div class="hud" id="hud" aria-hidden="true">
+          <div class="speed"><b id="speed">0</b> <span data-i18n="kmh">km/soat</span></div>
+          <div class="gear" id="gear">N</div>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+      </div>
+    </div>
+
+    <section class="garage" id="garage">
+      <div class="wrap">
+        <div class="garage-head">
+          <h2 class="display sweep"><span data-i18n="garageTitle1">O'z garajingizni</span><span class="muted-line" data-i18n="garageTitle2">yig'ing</span></h2>
+          <p class="sweep" data-i18n="progressLead">18 ta mashina — har birining o'lchami, kuchi va boshqaruvi boshqacha. Bo'yoq rangini o'zingiz tanlang.</p>
+        </div>
+        <div class="showroom">
+          <div class="showroom-car" id="showCar" data-car="side" aria-hidden="true"></div>
+          <div class="swatches" role="group" data-i18n-aria="paint" aria-label="Bo'yoq rangi">
+            <button type="button" style="--c:#d8322c" data-paint="#d8322c" aria-pressed="true" aria-label="Red"></button>
+            <button type="button" style="--c:#f2f2ee" data-paint="#f2f2ee" aria-pressed="false" aria-label="White"></button>
+            <button type="button" style="--c:#1f8f8a" data-paint="#1f8f8a" aria-pressed="false" aria-label="Teal"></button>
+            <button type="button" style="--c:#e7a52b" data-paint="#e7a52b" aria-pressed="false" aria-label="Gold"></button>
+            <button type="button" style="--c:#2f4fd0" data-paint="#2f4fd0" aria-pressed="false" aria-label="Blue"></button>
+            <button type="button" style="--c:#2a2c31" data-paint="#2a2c31" aria-pressed="false" aria-label="Black"></button>
+          </div>
+        </div>
+        <div class="fleet" id="fleet" aria-hidden="true"></div>
+        <div class="perks">
+          <article class="perk"><b>18</b><h3 data-i18n="perk1">Mashinalar</h3><p data-i18n="perk1d">Har xil o'lcham, quvvat va boshqaruv.</p></article>
+          <article class="perk"><b>Lv</b><h3 data-i18n="perk2">Daraja va reyting</h3><p data-i18n="perk2d">Daraja va reyting oshgani sari daromad ko'payadi.</p></article>
+          <article class="perk"><b>3</b><h3 data-i18n="perk3">Grafika darajasi</h3><p data-i18n="perk3d">Past, o'rta va yuqori grafika sozlamalari.</p></article>
+          <article class="perk"><b>0</b><h3 data-i18n="perk4">Reklamasiz</h3><p data-i18n="perk4d">Hozirgi versiyada reklama va hisobga kirish yo'q.</p></article>
         </div>
       </div>
-      <div class="hero-art">
-        <img src="assets/logo.jpg" alt="Drive a Car">
-      </div>
     </section>
 
-    <section class="wrap stats" aria-label="Facts">
-      <div class="stat"><b data-i18n="statCars">18 mashina</b><span data-i18n="statCarsHint">Hajmi, kuchi va boshqaruvi har xil</span></div>
-      <div class="stat"><b data-i18n="statOffline">Oflayn</b><span data-i18n="statOfflineHint">Internetsiz ham o'ynaladi</span></div>
-      <div class="stat"><b data-i18n="statLang">O'zbek tili</b><span data-i18n="statLangHint">O'yin ichidagi til</span></div>
-      <div class="stat"><b data-i18n="statAge">Hamma uchun</b><span data-i18n="statAgeHint">Google Play reytingi</span></div>
-    </section>
-
-    <section class="wrap section" id="modes">
-      <div class="section-head">
-        <h2 data-i18n="modesTitle">Qanday o'ynaysiz</h2>
-        <p data-i18n="modesLead">Erkin haydash, ish va poyga — bitta shaharda.</p>
+    <section class="finish" id="download">
+      <div class="finish-road" aria-hidden="true"><div class="finish-car" data-car="side"></div></div>
+      <div class="wrap finish-inner">
+        <img class="finish-logo" src="assets/logo.jpg" alt="Drive a Car" loading="lazy" width="1200" height="1200">
+        <div>
+          <h2 class="display sweep" data-i18n="ctaTitle">Rul sizniki</h2>
+          <p data-i18n="ctaLead">Drive a Car hozir Google Play'da. Internetsiz o'ynang.</p>
+          <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.anfka.carsim">
+            <svg class="play-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5L5 3.5z"/></svg>
+            <span data-i18n="play">Google Play'dan yuklab olish</span>
+          </a>
+        </div>
       </div>
-      <div class="modes">
-        <article class="card"><div class="num">01</div><h3 data-i18n="mode1">Erkin haydash</h3><p data-i18n="mode1d">Shaharni o'z sur'atingizda aylanib chiqing.</p></article>
-        <article class="card"><div class="num">02</div><h3 data-i18n="mode2">Taksi</h3><p data-i18n="mode2d">Yo'lovchini oling va manzilga o'z vaqtida yetkazing.</p></article>
-        <article class="card"><div class="num">03</div><h3 data-i18n="mode3">Yuk</h3><p data-i18n="mode3d">Yukni orting va shikastlamasdan yetkazing.</p></article>
-        <article class="card"><div class="num">04</div><h3 data-i18n="mode4">Poyga</h3><p data-i18n="mode4d">Vaqt tugashidan oldin barcha nazorat nuqtalaridan o'ting.</p></article>
-      </div>
-    </section>
-
-    <section class="wrap banner">
-      <img src="assets/city.jpg" alt="Shahar Haydovchisi">
-    </section>
-
-    <section class="wrap section">
-      <div class="section-head">
-        <h2 data-i18n="driveTitle">Haydash</h2>
-        <p data-i18n="driveLead">Avtomat yoki mexanika, yoqilg'i, shikast va ta'mirlash — yo'l qoidalari bilan.</p>
-      </div>
-      <div class="split">
-        <ul class="list card">
-          <li><strong data-i18n="drive1">Avtomat yoki mexanik uzatma</strong></li>
-          <li><strong data-i18n="drive2">Yoqilg'i, shikast va ta'mirlash</strong></li>
-        </ul>
-        <ul class="list card">
-          <li><strong data-i18n="drive3">Svetofor, tezlik kameralari va jarimalar</strong></li>
-          <li><strong data-i18n="drive4">Bir necha kamera, jumladan kabina ko'rinishi</strong></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="wrap section" id="city">
-      <div class="section-head">
-        <h2 data-i18n="cityTitle">Jonli shahar</h2>
-        <p data-i18n="cityLead">Transport va piyodalar, kun va tun, tanish joylar.</p>
-      </div>
-      <div class="places">
-        <article class="card"><h3 data-i18n="place1">Bozor</h3></article>
-        <article class="card"><h3 data-i18n="place2">Bog'</h3></article>
-        <article class="card"><h3 data-i18n="place3">Temir yo'l vokzali</h3></article>
-        <article class="card"><h3 data-i18n="place4">Stadion</h3></article>
-      </div>
-    </section>
-
-    <section class="wrap section">
-      <div class="section-head">
-        <h2 data-i18n="progressTitle">Taraqqiyot</h2>
-        <p data-i18n="progressLead">Mashina tanlang, rangini o'zgartiring, daraja va reytingni oshiring.</p>
-      </div>
-      <ul class="list card">
-        <li data-i18n="prog1">18 ta mashina: o'lcham, quvvat va boshqaruv farq qiladi</li>
-        <li data-i18n="prog2">Bo'yoq rangini tanlash</li>
-        <li data-i18n="prog3">Daraja va reyting daromadni oshiradi</li>
-        <li data-i18n="prog4">Past, o'rta va yuqori grafika sozlamalari</li>
-      </ul>
-    </section>
-
-    <section class="wrap cta">
-      <div>
-        <h2 data-i18n="ctaTitle">Rul sizniki</h2>
-        <p data-i18n="ctaLead">Drive a Car hozir Google Play'da. Internetsiz, reklamasiz joriy versiya.</p>
-      </div>
-      <a class="btn btn-play" data-play href="https://play.google.com/store/apps/details?id=com.anfka.carsim" data-i18n="play">Google Play'dan yuklab olish</a>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div data-i18n="footer">Komil Usmonqulov (Anfka) · com.anfka.carsim</div>
+      <div>Komil Usmonqulov (Anfka) · com.anfka.carsim</div>
       <div class="footer-links">
         <a href="mailto:usmonqulovkomil80@gmail.com">usmonqulovkomil80@gmail.com</a>
         <a href="https://anfka.uz">anfka.uz</a>
@@ -162,6 +264,9 @@
       </div>
     </div>
   </footer>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
   <script src="js/site.js"></script>
+  <script src="js/cars.js"></script>
+  <script src="js/story.js"></script>
 </body>
 </html>
