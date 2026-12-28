@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drive a Car — Yordam</title>
+  <meta name="description" content="Drive a Car support: offline play, saved progress, and contact email.">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Asosiy qismga o'tish</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.jpg" alt="">
+        <span>Drive a Car</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="menu">Menyu</button>
+      <nav class="nav" id="site-nav">
+        <a href="index.html" data-i18n="back">Bosh sahifa</a>
+        <a href="support.html" aria-current="page" data-i18n="navSupport">Yordam</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Maxfiylik</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page">
+    <h1 data-i18n="supportTitle">Yordam</h1>
+    <p class="lead" data-i18n="supportLead">Savol, xato yoki taklif bo'lsa, yozing. Javob shu pochtaga keladi.</p>
+    <div class="hero-actions">
+      <a class="btn btn-play" href="mailto:usmonqulovkomil80@gmail.com" data-i18n="email">Email orqali yozish</a>
+      <a class="btn btn-ghost" data-play href="https://play.google.com/store/apps/details?id=com.anfka.carsim" data-i18n="play">Google Play'dan yuklab olish</a>
+    </div>
+
+    <section class="faq" style="margin-top:32px">
+      <details open>
+        <summary data-i18n="faq1">O'yin internetsiz ishlaydimi?</summary>
+        <p data-i18n="faq1a">Ha. Drive a Car oflayn ishlaydi.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq2">O'yin tili qaysi?</summary>
+        <p data-i18n="faq2a">O'yin ichidagi til — o'zbekcha.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq3">Natijalarim qayerda saqlanadi?</summary>
+        <p data-i18n="faq3a">Pul, daraja, reyting, mashinalar va sozlamalar qurilmangizda saqlanadi. Ularni o'chirish uchun ilova ma'lumotlarini tozalang yoki o'yinni o'chirib tashlang.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq4">Reklama bormi?</summary>
+        <p data-i18n="faq4a">Hozirgi versiyada reklama, hisobga kirish va analitika yo'q.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div data-i18n="footer">Komil Usmonqulov (Anfka) · com.anfka.carsim</div>
+      <div class="footer-links">
+        <a href="mailto:usmonqulovkomil80@gmail.com">usmonqulovkomil80@gmail.com</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Maxfiylik</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
