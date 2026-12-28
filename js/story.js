@@ -65,8 +65,8 @@
     turn0: 0.44, turn1: 0.52,
     mile0: 0.52, mile1: 0.70,
     city0: 0.70, city1: 0.76,
-    zoom0: 0.74, zoom1: 0.86,
-    cloud0: 0.92, cloud1: 1.0
+    zoom0: 0.74, zoom1: 0.83,
+    cloud0: 0.89, cloud1: 0.93
   };
 
   /* ---------- Scenery ---------- */
@@ -431,16 +431,16 @@
       var carScale = lerp(1, L.mobile ? 0.6 : 0.42, zoom);
       cityCar.style.transform = "translate3d(" + (cx - L.tw / 2) + "px," + (cy - L.th / 2) + "px,0) rotate(90deg) scale(" + carScale + ")";
 
-      var n = ease(seg(p, 0.77, 0.85));
+      var n = ease(seg(p, 0.76, 0.82));
       fade(night, n * 0.72);
       fade(lightsSvg, n);
       fade(cityShade, n);
-      var tO = seg(p, 0.82, 0.86);
+      var tO = seg(p, 0.8, 0.83);
       fade(cityTitle, tO);
       cityTitle.style.transform = "translate3d(0," + (30 * (1 - out(tO))) + "px,0)";
-      fade(cityLead, seg(p, 0.84, 0.88));
+      fade(cityLead, seg(p, 0.81, 0.84));
       places.forEach(function (pl, i) {
-        var o = out(seg(p, 0.84 + i * 0.01, 0.88 + i * 0.01));
+        var o = out(seg(p, 0.81 + i * 0.007, 0.84 + i * 0.007));
         pl.style.opacity = o;
         pl.style.transform = "translate3d(0," + (24 * (1 - o)) + "px,0) scale(" + lerp(0.9, 1, o) + ")";
       });
@@ -460,12 +460,13 @@
     // HUD
     var hudOn = p > T.lift0 && p < T.cloud0 + 0.03;
     hud.classList.toggle("on", hudOn);
-    var dark = p > 0.81 && p < T.cloud0 + 0.025;
+    var dark = p > 0.79 && p < T.cloud0 + 0.015;
     var inStory = window.scrollY < L.storyTop + L.scrollLen - 2;
     hud.classList.toggle("dark", dark);
     header.classList.toggle("dark", dark && inStory);
     header.classList.toggle("solid", !inStory || (p > T.turn0 + 0.03 && !dark));
     bar.style.transform = "scaleY(" + p + ")";
+    bar.parentNode.style.opacity = 1 - seg(p, 0.91, 0.93);
   }
 
   var born = performance.now();
@@ -497,7 +498,7 @@
   }
 
   // Jump links
-  var jumps = { modes: T.modes0 + 0.005, drive: T.mile0 + 0.02, city: 0.9 };
+  var jumps = { modes: T.modes0 + 0.005, drive: T.mile0 + 0.02, city: 0.87 };
   document.querySelectorAll("[data-jump]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();

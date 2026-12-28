@@ -407,13 +407,16 @@
   position: absolute;
   left: 50%;
   bottom: 8vh;
-  width: min(520px, 86vw);
+  width: max-content;
+  max-width: min(560px, 88vw);
   transform: translateX(-50%);
   text-align: center;
   margin: 0;
-  font-size: 17px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(12, 10, 32, 0.72);
+  font-size: 16px;
   color: #fff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
 }
 .motion .places { display: block; }
 .motion .place {
@@ -497,7 +500,9 @@
 .motion .sweep.in { --r: 1; }
 
 /* Garage */
-.garage { padding: 80px 0 100px; background: var(--paper); }
+.garage { padding: 96px 0 48px; background: var(--paper); }
+.motion .garage { position: relative; z-index: 1; margin-top: -70vh; background: transparent; isolation: isolate; }
+.motion .garage::after { content: ""; position: absolute; inset: 70vh 0 0; background: var(--paper); z-index: -1; }
 .garage-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
 .garage-head h2 { font-size: clamp(36px, 5.4vw, 76px); }
 .garage-head p { max-width: 44ch; color: #3b3a37; margin: 0; }
@@ -656,7 +661,7 @@
   .motion .p3 { left: 4vw; top: 60vh; }
   .motion .p4 { right: 4vw; top: 60vh; }
   .motion .place h3 { font-size: 15px; }
-  .motion .city-lead { font-size: 14px; bottom: 6vh; }
+  .motion .city-lead { font-size: 14px; bottom: 6vh; width: 88vw; border-radius: 16px; }
   .motion .hud { left: 16px; top: 70px; }
   .speed b { font-size: 18px; }
   .fleet { grid-template-columns: repeat(3, 1fr); }
