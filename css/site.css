@@ -172,6 +172,8 @@ body:not(.home) .page { flex: 1; }
 }
 .page p, .page li { color: #3b3a37; }
 .prose { max-width: 780px; }
+.policy-rule { max-width: 780px; margin: 48px 0 8px; border: 0; border-top: 1px solid var(--line); }
+.page a { color: #0b57d0; }
 .faq details {
   border-top: 1px solid var(--line);
   padding: 16px 0;

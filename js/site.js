@@ -78,11 +78,11 @@ const I18N = {
     faq2: "O'yin tili qaysi?",
     faq2a: "O'yin ichidagi til — o'zbekcha.",
     faq3: "Natijalarim qayerda saqlanadi?",
-    faq3a: "Pul, daraja, reyting, mashinalar va sozlamalar qurilmangizda saqlanadi. Ularni o'chirish uchun ilova ma'lumotlarini tozalang yoki o'yinni o'chirib tashlang.",
+    faq3a: "Pul, daraja, reyting, mashinalar, davlat raqamlari, sozlamalar va o'yinchi ismi qurilmangizda saqlanadi. Ularni o'chirish uchun ilova ma'lumotlarini tozalang yoki o'yinni o'chirib tashlang.",
     faq4: "Reklama bormi?",
     faq4a: "Hozirgi versiyada reklama, hisobga kirish va analitika yo'q.",
     privacyTitle: "Maxfiylik siyosati",
-    privacyLead: "Google Play'dagi CarSim / Drive a Car o'yini uchun maxfiylik siyosati.",
+    privacyLead: "Google Play'dagi Drive A Car o'yini uchun maxfiylik siyosati.",
     back: "Bosh sahifa"
   },
   en: {
@@ -162,11 +162,11 @@ const I18N = {
     faq2: "What language is the game in?",
     faq2a: "The in-game language is Uzbek.",
     faq3: "Where is my progress saved?",
-    faq3a: "Money, level, rating, cars and settings stay on your device. Clear the app data or uninstall the game to delete them.",
+    faq3a: "Money, level, rating, cars, number plates, settings and your player name stay on your device. Clear the app data or uninstall the game to delete them.",
     faq4: "Does the game have ads?",
     faq4a: "The current version has no ads, no account sign-in and no analytics.",
     privacyTitle: "Privacy Policy",
-    privacyLead: "Privacy policy for the CarSim / Drive a Car game on Google Play.",
+    privacyLead: "Privacy policy for the Drive A Car game on Google Play.",
     back: "Home"
   }
 };
